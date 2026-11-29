@@ -58,6 +58,16 @@ For the presentation, run `npm ci` once and then use `npm run demo` to start wit
    npm test
    ```
 
+   | File | Tests | What it checks |
+   | --- | --- | --- |
+   | `donations.test.js` | 7 | Role access, the claim flow, quantity and owner on registration, startup validation of profiles, UTC expiration, deletion by donor and admin, persistence in a copied SQLite file. |
+   | `auth.test.js` | 7 | 401 with a Bearer challenge, malformed `Authorization` headers, case-insensitive scheme but case-sensitive token, tokens accepted only in the header, authentication before validation, 403 for the wrong role, each token maps to its own account. |
+   | `config.test.js` | 8 | `MEDREMEDY_USERS` validation: JSON array, roles, unique tokens, donor and clinic fields, unique IDs and emails per role, clinic address and `is_verified`, admin IDs, valid configurations. |
+   | `registration.test.js` | 7 | Blank fields, invalid dates, leap day, trimmed values, missing or non-object bodies, maximum quantity, server-controlled fields ignored. |
+   | `profiles.test.js` | 6 | Profile updates at startup, shared email between roles, revoked accounts keep their data, removed clinics keep claims, email swaps roll back and work in three steps (donors and clinics). |
+
+   The tests don't send syntactically invalid JSON as `application/json`.
+
 ### Changing profile emails
 
 You can change a donor's email to an address unused by any stored donor. The same rule applies separately to clinics. Suppose donor 1 has `a@example.com` and donor 2 has `b@example.com`. If you swap both addresses in the configuration and restart, SQLite rejects the first update because the other donor still holds the requested address. Startup stops and the transaction rolls back, so both profiles keep their original addresses.

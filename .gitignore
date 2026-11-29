@@ -182,5 +182,8 @@ dist
 *.sqlite-*
 !/documentation/demo.sqlite
 
+# Local test run summary
+/TEST_SUMMARY.md
+
 # End of https://www.toptal.com/developers/gitignore/api/node,macos
 
